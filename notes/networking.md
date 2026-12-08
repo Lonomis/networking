@@ -49,8 +49,7 @@ Switch aware that each host has what port. So when Host A transfer data to Host 
 # Router
 Device for communication between network. Let's say that you have two networks and Host A from first network want to communicate to Host B in second network. Router will just route Host A data packet to the second network (let's say that second network use Router too) then Router in the second network will route Host A data packet to Host B. 
 Router store Routes, which is the network that attached to the router, in the Routing table.
-Default Gateway is an ip address of the router that the host in each network see. Default Gateway for Host A and Host B will not be the same. It is possible that the Router route to itself by another as there may be scenario that Both network attached to the same Router.
-
+Default Gateway is an ip address of the router that the host in each network see. Default Gateway for Host A and Host B will not be the same. Additionally, both networks may be attached to the same router and render router to pass the data packet from source network port to target network port. 
 # Quick Notes:
 Host: device that send or receive in network traffic. Client initiate the communication, server answers it.
 IP: Address of host. Comprise of 32 bits divide into 4 blocks(octet). Each block has 8 bits.
