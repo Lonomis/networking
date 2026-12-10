@@ -1,8 +1,9 @@
 # 1 ip a in Ubuntu and ipconfig in PowerShell
-100.1.1.1 in Ubuntu and 100.1.1.3 in PowerShell.
+100.1.10.3 in Ubuntu and 172.168.1.103 in PowerShell.
 Reason for difference is Ubuntu runs on WSL2 and PowerShell runs on Windows, both of these are virtually separate hosts.
 
-default via 100.1.1.1 dev eth0 proto kernel onlink
+default via 100.1.0.1 dev eth0 proto kernel onlink
+default gateway in PowerShell is 172.168.1.1
 
 # 2 Ping google.com
 TTL=Time to live. I got 105 TTL when pinging google.com in Ubuntu and 106 in PowerShell.
