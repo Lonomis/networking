@@ -1,0 +1,12 @@
+# 1 ip a in Ubuntu and ipconfig in PowerShell
+100.1.1.1 in Ubuntu and 100.1.1.3 in PowerShell.
+Reason for difference is Ubuntu runs on WSL2 and PowerShell runs on Windows, both of these are virtually separate hosts.
+
+# 2 Ping google.com
+TTL=Time to live. I got 105 TTL when pinging google.com in Ubuntu and 106 in PowerShell.
+This value tells you that it has <N> hop remaining until it dies.
+
+Time=Round-Trip time. I got around 33 ms when pinging google.com.
+This value tells you the duration between time send packet from host to target host and time receive a reply from target host.
+So 33 ms means it takes 33 ms for a packet to reach target host and back to the sending host.
+
