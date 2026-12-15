@@ -1,0 +1,69 @@
+OSI Model
+
+Pupose of networking is to allow two hosts to share data wtih one another
+There are rules for networking to share data to each other.
+This rules are OSI Modle, which divided into 7 layers.
+
+1. Physical
+2. Data Link
+3. Network
+4. Transport
+5. Session
+6. Presentation
+7. Application
+
+
+# 1. Physical
+The goal for this layer is to transporting bits from one host to another host.
+Cable, Coaxial, Fiber, or any wire that connect host to one another.
+Wifi is also in the physical layer.
+Repeater which help extended the range of bit transportation is also on this layer.
+Including the Hub that help host communicate to other host in the same network.
+
+
+# 2. Data Link
+The goal for this layer is hop to hop.
+NIC card, WIFI NIC Card, Switch are kinds of device in the Data Link layer.
+Smartphone contains Wifi NIC Card in it and that is why it can connect to the internet.
+This layer uses MAC address as its address scheme.
+MAC Address is a 48 bits, represented as 12 hex digits.
+94-67-0C-3B-98-EE / 94:67:0C:3B:98:EE / 9467.0C3B.98EE <-- All of these are MAC Address.
+The one that separate by - is Windows format.
+The one that separate by : is Linux format.
+The one that separate by . is Cisco format.
+
+
+# 3. Network
+The goal for this layer is end to end.
+Hosts, Router are in Network Layer.
+This layer uses IP address as its address scheme.
+IP Address is a 32 bits, divided in 4 blocks of 8 bits.
+192.168.1.1 is an example of IP address
+
+
+# 4. Transport
+The goal for this layer is service to service.
+As hosts receives multiple source of data at a time.
+Let's say you use chat program while playing an online game.
+Both of these service send the data to your machine at the same time, so how can they know which data belong to which service.
+This where this layer comes into play. It separate the data with port and protocol.
+There are two famous protocol TCP and UDP. TCP is a reliable protocol where UDP is good at being efficient.
+
+# 5. Session, 6. Presentation, and 7. Application
+As these 3 layers became vague in a modern networking, so the videos combines these layers into one layer called Application.
+This layer is the layer that create the data that you want to send to another host.
+
+
+# How data flow [Client --> Server]
+
+1. At first the client create a data(request) in the Application layer and send to below layer which is Transport layer.
+2. Transport layer then pick a random port for source port and the source protocol (TCP or UDP). Add it with destination port and protocol as a header to the data from Application layer. We called it a segment. Then send it to the next layer.
+3. Network layer then add source and destination IP address as a header to the segment, which we called it packet.
+4. After Data Link layer got packet from Network layer, it then add Source MAC Address and Destination MAC Address to the packet. And we call this a frame.
+5. Physical link convert frame to bits and send it through its means (Cable, Wifi, Fiber, etc...).
+6. If there is any hop in between it will just resolve the Data Link Layer and add new Source and Destination MAC Address to the packet and form a new frame the send it the Physical Link layer.
+7. Repeat step 6. until in arrive at the target IP Address (Network layer). Then it will resolve Network layer. Transport layer then send the data through destination port and protocol to the application layer.
+
+# Notes
+The OSI model is just a concept on how data flow through the internet. So it may have some exception as the techonology advances.
+
