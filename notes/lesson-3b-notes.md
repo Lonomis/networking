@@ -15,7 +15,7 @@ And application, presentation, and session layer are application layer. (as ment
     - 0.0.0.0/0: the default route. 0 bits to match so any IP will match this route hence a default route
     - 10.1.0.0/16: 16 bits to match so IP with [10.1].3.1 will match.
     - 10.1.1.0/24: 24 bits to match so IP with [10.1.1].3 will match.
-If the target IP address is 10.1.1.99, it will pick the longest prefix which is 24 bits.Then it pass back to L2 of Router.
+If the target IP address is 10.1.1.99, it will pick the longest prefix which is 24 bits. Then it pass back to L2 of Router.
 9. (Not mentioned in the video but I guess) Like Host A at L2, It will check its ARP cache. If found any MAC in the cache it will use that MAC to send to another Hop. Else it will send ARP request to Host B network to get MAC address of Host B IP address. Then Host B respond with its MAC to Router. Then Router store the IP --> MAC pair in its ARP cache and attach its own MAC address as source MAC and Host B MAC address as target MAC to the packet to form a frame. Then pass the frame to L1 of Router. (The source MAC is the router's MAC and destination MAC is the host B's MAC)
 10. L1 of Router then convert frame to bits and send it to Host B.
 11. After Host B got bits from Router in L1 layer, it will then pass to each layer sequentially.
@@ -35,4 +35,4 @@ STALE means it is not used for a while. Need to check again before use.
 # Why both IP and MAC is needed?
 
 As communication between hosts may happen with many router in between or none. To send the data from host A to host B, IP is needed for identifying who is the real target of the data that host A wants to send to. While MAC is for identifying the next hop that the data need to go to.
-So the IPs stay the same the whole way, and the MAC are rewritten with each hop along the way.
+So the IPs stay the same the whole way, and the MACs are rewritten with each hop along the way.
