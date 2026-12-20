@@ -87,12 +87,12 @@ Source and Target MAC address change to the Router 2's MAC as Source and Next Ho
     - It will check routing table for the next hop IP address. Using the one that matched the longest prefix first to pick the route.
     - It pass back to L2 to send it further (Deducting TTL in the packet by 1)
 - L2 (Data Link)
-    - It will attach Router 2's MAC address as source MAC and Next hop's MAC address as target to the packet to form a frame and pass it to Router 2's L1.
-    - Then it wilul lookup its ARP cache to see if there is any MAC address store for this next hop IP address.
+    - Then it will lookup its ARP cache to see if there is any MAC address store for this next hop IP address.
         - If found, attach that MAC address as Next hop's MAC address as target MAC.
         - Else, send ARP request to every host in the same network (using MAC address ff-ff-ff-ff-ff-ff) on what is the MAC address of the specified IP address.
             - The target host that has the same IP address as the specified IP address will respond the ARP request with its own MAC address.
             - Then Router 2 store IP and MAC address pair to its ARP cache so it can reuse it later.
+    - It will attach Router 2's MAC address as source MAC and Next hop's MAC address as target to the packet to form a frame and pass it to Router 2's L1.
 - L1 (Physical)
     - Convert frame into bits and send it to the next hop.
 
@@ -110,8 +110,6 @@ Source and Target MAC address change to the Router 2's MAC as Source and Next Ho
     - Process the data and create a respond to send back further.
     - In this case is a web page in HTML (with CSS, JavaScript).
 
-Source and Target IP address stay the same.
-Source and Target MAC address change to the Router 1's MAC as Source and Next Hop's MAC as target MAC.
 
 | Hop                   | src MAC    | dst MAC   | src IP    | dst IP       |
 |-----------------------|------------|-----------|-----------|--------------|
