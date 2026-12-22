@@ -53,11 +53,11 @@ Let's draw the assumption as below.
 MAC Address Table on the switch is empty.
 ARP cache on every host is empty.
 
-|  frame            |   SRC MAC Address     |   DST MAC Address     |   In port   |  Out port |  MAC Address Table      |
-|-------------------|-----------------------|-----------------------|-------------------------|-------------------------|
-| A's ARP request   |   1a:1a:1a:1a:1a:1a   |   ff:ff:ff:ff:ff:ff   |     1       |     2,3   |  port 1 = A             |   <-- Host C will see this
-| B's ARP reply     |   2b:2b:2b:2b:2b:2b   |   1a:1a:1a:1a:1a:1a   |     2       |      1    |  port 1 = A, port 2 = B |
-| A's ping request  |   1a:1a:1a:1a:1a:1a   |   2b:2b:2b:2b:2b:2b   |     1       |      2    |  port 1 = A, port 2 = B |
-| B's ping reply    |   2b:2b:2b:2b:2b:2b   |   1a:1a:1a:1a:1a:1a   |     2       |      1    |  port 1 = A, port 2 = B |
+|  frame                                    |   SRC MAC Address     |   DST MAC Address     |   In port   |  Out port |  MAC Address Table      |
+|-------------------------------------------|-----------------------|-----------------------|-------------|-----------|-------------------------|
+| A's ARP request ( Host C will see this )  |   1a:1a:1a:1a:1a:1a   |   ff:ff:ff:ff:ff:ff   |     1       |     2,3   |  port 1 = A             | 
+| B's ARP reply                             |   2b:2b:2b:2b:2b:2b   |   1a:1a:1a:1a:1a:1a   |     2       |      1    |  port 1 = A, port 2 = B |
+| A's ping request                          |   1a:1a:1a:1a:1a:1a   |   2b:2b:2b:2b:2b:2b   |     1       |      2    |  port 1 = A, port 2 = B |
+| B's ping reply                            |   2b:2b:2b:2b:2b:2b   |   1a:1a:1a:1a:1a:1a   |     2       |      1    |  port 1 = A, port 2 = B |
 
 
