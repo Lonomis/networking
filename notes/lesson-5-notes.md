@@ -35,7 +35,7 @@ How routing table get populated
         - Packet leaves by interface eth0
     - Second line
         - <IP address pattern>/20 dev eth0 proto kernel scope link src <My Linux IP Address>.
-        - This line cover any destination that has the pattern of <IP address pattern>/20. Let's say the IP address pattern is 10.1.0.0/20 then any destination that has prefix of 10.1. like 10.1.2.2, 10.1.10.2, etc. will go through this route.
+        - This line cover any destination that has the pattern of <IP address pattern>/20. Let's say the IP address pattern is 10.1.0.0/20 then any destination that start from 10.1.0.0 to 10.1.15.255 like 10.1.2.2, 10.1.10.2, etc. will go through this route.
         - As there is no via so the packet go straight to the destination.
         - Packet will leave from my linux address.
 
@@ -53,7 +53,9 @@ How routing table get populated
 # Notes - Compare
 - The default gateway is not the same. The reason is router for Ubuntu and Windows is not the same one.
     - The default gateway you see in default via on ip route in Ubuntu is an Ubuntu's gateway.
+        - Ubuntu's gateway is Windows
     - The default gateway you see in 0.0.0.0 on route print -4 in Gateway Column from command route print -4 is a Windows' gateway.
+        - Windows's gateway is my home router
 
 # Exercises
 
