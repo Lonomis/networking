@@ -5,6 +5,7 @@ The job of router is routing.
 
 Routers have an IP address and a MAC address (like host)
 Routers forward packets not destined to themselves
+When router receive packets with an unknown Destination IP, packet is dropped.
 
 Routers maintain Routing Table as a map of all the Networks it know.
 
@@ -13,8 +14,7 @@ Example of Routing Table
 
 How routing table get populated
     - Directly Connected - Routes for the Networks which are attached.
-        - To be attached to the network. You have to plug the network to the router (got MAC address) and configure an IP Address for that network. Then the network 
-        - When router receive packets with an unknown Destination IP, packet is dropped.
+        - To be attached to the network. You have to plug the network to the router (got MAC address) and configure an IP Address for that network. Then the router will know which host connected with which interface.
     - Static Routes - Routes manually provided by an Administrator.
         - Admin can login into the router and add routes manually into the routing table of that router.
     - Dynamic Routes - Routes learned automatically from other Routers.
@@ -30,26 +30,30 @@ How routing table get populated
 - run *ip route*. For each line, write which addresses it covers, where the packet goes next, and which interface it leaves by.
     - First line
         - default via <default gateway> dev eth0 proto kernel onlink
-        - This line address cover the default gateway or the IP address of router.
+        - This line covers any destination that is not cover by any other route.
         - The packet will pass through here from my machine when I try to call anythin in the internet (or other network outside).
         - Packet leaves by interface eth0
     - Second line
-        - <Network>/<subnet> dev eth0 proto kernel scope link src <My Linux IP Address>.
-        - This line address cover my linux IP address.
-        - The packet got created from host or received in this host.
-        - Packet leaves by interface eth0
+        - <IP address pattern>/20 dev eth0 proto kernel scope link src <My Linux IP Address>.
+        - This line cover any destination that has the pattern of <IP address pattern>/20. Let's say the IP address pattern is 10.1.0.0/20 then any destination that has prefix of 10.1. like 10.1.2.2, 10.1.33.2, etc. will go through this route.
+        - As there is no via so the packet go straight to the destination.
+        - Packet will leave from my linux address.
 
 # Notes - PowerShell
 - run *route print -4*, which shows only IPv4. Explain the 0.0.0.0 line, the line for your home network and the 127.0.0.0 line. You can skip the rest.
     - 0.0.0.0
         - This means any IP Address (with Netmask of 0.0.0.0) will go through <Default Gateway> with packet from <My IP address>.
-    - <My IP address (home network)>
-        - This means my home network (with Netmask of 255.255.255.255) will go to itself as Gateway is On-link (which means it is on the same card) with packet from <IP address of itself>.
+    - <My IP address>
+        - This means my ip address (with Netmask of 255.255.255.255) will go to itself as Gateway is On-link (which means it is on the same card) with packet from <My windows IP address>.
     - 127.0.0.0
         - This means any IP that has prefix of 127 (like 127.1.1.1 or 127.2.2.2) with Netmask of 255.0.0.0 will go to itself as Gateway is On-link with packet from 127.0.0.1.
+    - <My Home network>
+        - This means any IP in my home network (with Netmask of 255.255.255.0) will go to itself as Gateway is On-link with packet from <My windows IP address>. 
 
 # Notes - Compare
 - The default gateway is not the same. The reason is router for Ubuntu and Windows is not the same one.
+    - The default gateway you see in default via on ip route in Ubuntu is an Ubuntu's gateway.
+    - The default gateway you see in 0.0.0.0 on route print -4 in Gateway Column from command route print -4 is a Windows' gateway.
 
 # Exercises
 
