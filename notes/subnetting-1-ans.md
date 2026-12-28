@@ -54,7 +54,7 @@ The answer is /20
 
 7. Can 255.255.250.0 be a mask? Write 250 in binary, then say why or why note.
 
-As IPv4 address has two parts: the first part is the mask and the second part is the host.
+As IPv4 address has two parts: the first part is the network and the second part is the host.
 Example: /24 means first 24 bits are 1 and the rest 8 bits are 0 like below.
 The cut is at the third block.
 
@@ -64,8 +64,8 @@ As for 255.255.250.0 the bits will be
 
 11111111.11111111.11111010.00000000
 
-We are unable to cut and divide the mask and the host.
-Therefore, the answer is 255.255.250.0 cannot be a mask as we are unable to clearly cut the part into two parts.
+We are unable to cut and divide the network and the host.
+As 11111010 has 0 in between of 1 and mask's 1s cannot have any gaps.
 
 
 # Exercise C. Networks
