@@ -66,6 +66,7 @@ As for 255.255.250.0 the bits will be
 
 We are unable to cut and divide the network and the host.
 As 11111010 has 0 in between of 1 and mask's 1s cannot have any gaps.
+Therefore, 255.255.250.0 cannot be a mask.
 
 
 # Exercise C. Networks
