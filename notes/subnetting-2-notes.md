@@ -78,7 +78,7 @@ So the answer will be as below:
 
 CIDR/Subnet: 255.255.255.0
 Network ID: 192.168.1.0
-Next Network: N/A (As there is no next subnet for thist network ID)
+Next Network: 192.168.2.0
 Broadcast IP: 192.168.1.255
 First Host IP: 192.168.1.1
 Last Host IP: 192.168.1.254
@@ -157,13 +157,13 @@ There are 4 networks:
 
 The answer is 192.168.170.0/21 <-- I got the answer wrong. The correct answer is 192.168.168.0/21
 
-I got this answer wrong because 192.168.[170].0 is not a valid network address for CIDR /21. The 192.168.168.0 is a valid network address for CIDR /21.
+I got this answer wrong because 192.168.[170].0 is not a valid network address for CIDR /21. The 192.168.168.0 is a valid network address for CIDR /21 as it counts in a block of 8 so 0,8,16,32, ... , 160, 168, 176, ...
 
 
 9. What is the subnet mask for a /11?
 
 The answer is 255.224.0.0.
-/11 is 11111111.11100000.00000000.00000000 which is (2^8) | (2^8) - (2^5) | 0 | 0 --> 255.224.0.0
+/11 is 11111111.11100000.00000000.00000000 which is (2^8) - 1 | (2^8) - (2^5) | 0 | 0 --> 255.224.0.0
 
 
 10. What is the most efficient subnet if you need 9 usable hosts on a subnet? Answer in slash notation (e.g. '/22').
