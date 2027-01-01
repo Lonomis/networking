@@ -29,10 +29,10 @@
 
 4. 10.1.77.5/22
     - Network Address: 10.1.76.0
-    - Next Network: 10.1.78.0
-    - Broadcast IP: 10.1.77.255
+    - Next Network: 10.1.79.0
+    - Broadcast IP: 10.1.78.255
     - First usable host: 10.1.76.1
-    - Last usable host: 10.1.77.254
+    - Last usable host: 10.1.78.254
     - Subnet: 255.255.252.0
     - No of usable hosts: ( 2 ^ ( 32 - 22 ) - 2 ) = ( 2 ^ 10 ) - 2 = 1024 - 2 = 1022
 
@@ -41,7 +41,7 @@
     - Next Network: 172.20.192.0
     - Broadcast IP: 172.20.191.255
     - First usable host: 172.20.128.1
-    - Last usable host: 172.20.191.255
+    - Last usable host: 172.20.191.254
     - Subnet: 255.255.192.0
     - No of usable hosts: ( 2 ^ ( 32 - 18 ) - 2 ) = ( 2 ^ 14 ) - 2 = 16384 - 2 = 16382
 
